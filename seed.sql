@@ -1,0 +1,16 @@
+INSERT INTO feedback (source, content, sentiment, theme) VALUES
+('GitHub', 'The API rate limiting documentation is outdated and confusing', 'negative', 'documentation'),
+('GitHub', 'Workers AI binding setup was seamless, great developer experience', 'positive', 'onboarding'),
+('Discord', 'D1 database keeps throwing errors on large queries, anyone else?', 'negative', 'bug'),
+('Discord', 'Love the new dashboard UI update! Much cleaner now', 'positive', 'ui'),
+('Discord', 'Would be amazing to have more AI model options in Workers AI', 'neutral', 'feature-request'),
+('Support Ticket', 'Cannot deploy worker, getting 500 error with no useful message', 'negative', 'bug'),
+('Support Ticket', 'Billing page is confusing, hard to understand what I am being charged for', 'negative', 'billing'),
+('Support Ticket', 'Onboarding was smooth but docs for KV storage need more examples', 'neutral', 'documentation'),
+('Twitter', 'Cloudflare Workers is genuinely the best serverless platform out there', 'positive', 'general'),
+('Twitter', 'Why does wrangler dev keep crashing on M1 Macs? Super frustrating', 'negative', 'bug'),
+('Twitter', 'The free tier limits are incredibly generous, loving this platform', 'positive', 'pricing'),
+('Email', 'Feature request: please add support for WebSockets in Workers', 'neutral', 'feature-request'),
+('Email', 'Your support team resolved my issue in under an hour, thank you!', 'positive', 'support'),
+('GitHub', 'CLI error messages are not descriptive enough when deployment fails', 'negative', 'developer-experience'),
+('Discord', 'Pages deployment is broken since yesterday, team please look into it', 'negative', 'bug');
