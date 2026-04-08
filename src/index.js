@@ -30,6 +30,20 @@ export default {
       sourceCounts[f.source] = (sourceCounts[f.source] || 0) + 1;
     });
 
+    const feedbackSummaryInput = results.map(f => `[${f.source}] ${f.content}`).join('\n');
+    let aiSummary = '';
+    try {
+      const ai = await env.AI.run('@cf/meta/llama-3-8b-instruct', {
+        messages: [
+          { role: 'system', content: 'You are a product manager analyzing customer feedback. Be concise and direct. Respond in 3-4 sentences maximum.' },
+          { role: 'user', content: `Here is a batch of product feedback from multiple channels:\n\n${feedbackSummaryInput}\n\nProvide a brief executive summary: what are the top 2-3 themes, what is the most urgent issue, and what is the overall sentiment?` }
+        ]
+      });
+      aiSummary = ai.response;
+    } catch(e) {
+      aiSummary = 'AI analysis unavailable.';
+    }
+
     const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -51,6 +65,11 @@ export default {
   .negative { color: #fc8181; }
   .neutral { color: #90cdf4; }
   .total { color: #f6821f; }
+  .ai-card { background: #1a1d27; border: 1px solid #f6821f44; border-radius: 12px; padding: 24px; margin-bottom: 32px; }
+  .ai-card .ai-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .ai-card .ai-label { font-size: 11px; font-weight: 700; color: #f6821f; text-transform: uppercase; letter-spacing: 0.5px; background: #f6821f18; padding: 3px 8px; border-radius: 4px; }
+  .ai-card .ai-title { font-size: 14px; font-weight: 600; color: #fff; }
+  .ai-card p { font-size: 14px; color: #cbd5e0; line-height: 1.7; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
   .card { background: #1a1d27; border: 1px solid #2d3148; border-radius: 12px; padding: 24px; }
   .card h2 { font-size: 14px; font-weight: 600; color: #a0aec0; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px; }
@@ -83,6 +102,15 @@ export default {
     <div class="stat-card"><div class="label">Negative</div><div class="value negative">${sentimentCounts.negative}</div></div>
     <div class="stat-card"><div class="label">Neutral</div><div class="value neutral">${sentimentCounts.neutral}</div></div>
   </div>
+
+  <div class="ai-card">
+    <div class="ai-header">
+      <span class="ai-label">⚙ Workers AI — Llama 3</span>
+      <span class="ai-title">AI Executive Summary</span>
+    </div>
+    <p>${aiSummary}</p>
+  </div>
+
   <div class="grid">
     <div class="card">
       <h2>By Theme</h2>
